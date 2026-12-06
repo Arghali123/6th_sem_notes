@@ -33,6 +33,7 @@ It allows us to retrieve information based on its semantic meaning rather than r
 ### Visualize the idea
 
 How semantic search works
+
 <img src="./PartB_Images/Phase4.8_Fig1.PNG" alt="Phase 4.8 Fig1"/>
 
 Notice something important:

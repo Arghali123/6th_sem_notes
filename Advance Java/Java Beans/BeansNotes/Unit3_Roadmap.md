@@ -1,0 +1,17 @@
+## **1. JavaBeans learning roadmap**
+
+Here is our roadmap for this unit.
+
+| Lesson | Topic                              |
+| ------ | ---------------------------------- |
+| 3.1    | [**What Is a JavaBean?**](Unit3.1.md)|
+| 3.2    | [**Advantages of JavaBeans**](Unit3.2.md)           |
+| 3.3    | [**Introspection**](Unit3.3.md)                     |
+| 3.4    | [**Events and Methods Design Patterns**](Unit3.4.md) |
+| 3.5    | Using BeanInfo Interface           |
+| 3.6    | Bound and Constrained Properties   |
+| 3.7    | Persistence                        |
+| 3.8    | Customizers                        |
+| 3.9    | JavaBeans API                      |
+| 3.10   | Writing JavaBeans                  |
+

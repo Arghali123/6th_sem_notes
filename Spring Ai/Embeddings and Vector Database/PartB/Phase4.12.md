@@ -163,7 +163,6 @@ For your AI Skill and Career Management Platform:
 The best metric depends on the embedding model and how its vectors are intended to be compared. Don't assume all three produce the same ranking.
 
 
-//cosine -similarity
 ## 4.12.3 — Cosine Distance in Depth
 Let's understand cosine distance more deeply because we'll use it frequently in our Career Knowledge Search Engine.
 ### 1. What exactly is cosine distance?
@@ -175,6 +174,7 @@ Consine Distance=1-Cosine Similarity
 ```
 
 Cosine similarity measures the cosine of the angle between two vectors.
+
 $$
 \text{Cosine Similarity} = \frac{A \cdot B}{\|A\| \|B\|}
 $$

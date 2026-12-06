@@ -11,4 +11,4 @@
 - [**Transaction in Java**](Db_2.9.md)
 - [**Reading and Writing LOBs**](Db_2.10.md)
 - [**Connection Pools in Java JDBC**](Db_2.11.md)
-- Mini Project — CRUD Application
+- [**Mini Project — CRUD Application**](Db_2.12.md)

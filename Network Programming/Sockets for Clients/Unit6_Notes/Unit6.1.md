@@ -13,7 +13,9 @@ What happens behind the scenes?
 - Your browser establishes a connection with the server.
 - Your browser sends an HTTP request.
 - The server processes the request and sends an HTTP response.
+
 Sockets provide the communication mechanism that makes this possible.
+
 <img src="../Unit6_Images/Unit6.1_Fig1.PNG" alt="Unit 6.1 Fig 1"/>
 
 
@@ -25,6 +27,7 @@ Imagine developing these applications:
 - A web browser.
 - A remote database client.
 - A real-time notification system.
+
 All these applications need some way to communicate over a network.
 
 Sockets provide an interface through which applications can establish network connections and exchange data.
@@ -39,6 +42,7 @@ Suppose:
 - Server IP address: `192.168.1.20`
 - Server port: `5000`
 The communication process looks like this:
+
 <img src="../Unit6_Images/Unit6.1_Fig2.PNG" alt="Unit 6.1 Fig 2"/>
 
 

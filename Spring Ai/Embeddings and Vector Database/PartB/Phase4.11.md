@@ -177,7 +177,7 @@ You should see:
 - `embedding`: `[0.1,0.2,0.3]`
 
 
-## Step 9: Add the Spring AI PgVectorStore dependency**
+## Step 9: Add the Spring AI PgVectorStore dependency
 
 Our goal is to let Spring Boot perform these operations through Java instead of manually writing SQL:
 
@@ -524,8 +524,7 @@ You should see three documents with their metadata and generated embeddings stor
 
 
 
-##  Performing Similarity Searches Using SQL**
-
+##  Performing Similarity Searches Using SQL
 ### **Step 1: Understand the SQL query**
 
 Remember our test table?
