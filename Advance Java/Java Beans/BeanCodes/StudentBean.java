@@ -1,52 +1,33 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
+
 public class StudentBean {
 
-    private double marks;
+   private String name;
 
-    private final List<MarksListener> listeners=new ArrayList<>();
+   private final PropertyChangeSupport pcs=new PropertyChangeSupport(this);
 
-    public StudentBean()
-    {
+   public String getName()
+   {
+      return name;
+   }
 
-    }
+   public void setName(String newName)
+   {
+      String oldName=this.name;
 
-    public double getMarks()
-    {
-        return marks;
-    }
+      this.name=newName;
 
-    public void setMarks(double marks)
-    {
-        if(marks < 0 || marks > 100)
-        {
-            throw new IllegalArgumentException("Marks must be between 0 and 100");
-        }
+      pcs.firePropertyChange("name", oldName, newName);
+   }
 
-        double oldMarks=this.marks;
+   public void addPropertyChangeListener(PropertyChangeListener listener)
+   {
+      pcs.addPropertyChangeListener(listener);
+   }
 
-        if(oldMarks == marks)
-        {
-            return ;
-        }
-
-        this.marks=marks;
-
-        MarksEvent event=new MarksEvent(this, oldMarks, marks);
-
-        for(MarksListener listener: List.copyOf(listeners))
-        {
-            listener.MarksChanged(event);
-        }
-    }
-
-    public synchronized void addMarksListener(MarksListener listener)
-    {
-        listeners.add(listener);
-    }
-
-    public synchronized void removeMarksListener(MarksListener listener)
-    {
-        listeners.remove(listener);
-    }
+   public void removePropertyChangeListener(PropertyChangeListener listener)
+   {
+      pcs.removePropertyChangeListener(listener);
+   }
 }

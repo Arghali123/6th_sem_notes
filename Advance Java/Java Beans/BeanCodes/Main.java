@@ -1,16 +1,27 @@
-
+import java.beans.PropertyVetoException;
 
 public class Main {
     public static void main(String[] args) {
 
-        StudentBean student=new StudentBean();
+        BankAccountInfo account=new BankAccountInfo();
+        account.addVetoableChangeListener(event->{
+            int proposedBalance=(Integer)event.getNewValue();
 
-        student.addMarksListener(event->{
-            System.out.println("Marks changed from  "+event.getNewMarks()+" to "+event.getNewMarks());
-            
+            if(proposedBalance < 0)
+            {
+                throw new PropertyVetoException("Balance cannot be negative", event);
+            }
         });
 
-        student.setMarks(70);
-        student.setMarks(80);
+        try{
+            account.setBalance(500);
+
+            System.out.println(account.getBalance());
+
+            account.setBalance(-100);//vetoed
+        }catch(PropertyVetoException ex)
+        {
+            System.out.println("Change rejected: "+ex.getMessage());
+        }
     }
 }
