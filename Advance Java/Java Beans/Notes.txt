@@ -1,9 +1,0 @@
-steps in beans
-
-a.Class should be public.
-b. instance variable should be private.
-c. should have a default constructor/no args constructor
-d. should consist of getters and setters.
-e. (optional) class should be serializable.
-
-

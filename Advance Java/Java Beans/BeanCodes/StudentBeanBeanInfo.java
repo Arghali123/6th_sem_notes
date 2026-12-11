@@ -1,22 +1,15 @@
-import java.beans.IntrospectionException;
-import java.beans.PropertyDescriptor;
+
+import java.beans.BeanDescriptor;
 import java.beans.SimpleBeanInfo;
 
-public class StudentBeanBeanInfo extends SimpleBeanInfo{
-       
-    
-    public PropertyDescriptor[] getPropertyDescriptors() {
-      try{
-        PropertyDescriptor name=new PropertyDescriptor("name", StudentBean.class);
-        name.setShortDescription("Student's full name");
+public class StudentBeanBeanInfo extends SimpleBeanInfo {
 
-        PropertyDescriptor marks=new PropertyDescriptor("marks", StudentBean.class);
-        marks.setShortDescription("Student's examination marks");
+  @Override
+  public BeanDescriptor getBeanDescriptor() {
+    BeanDescriptor descriptor=new BeanDescriptor(StudentBean.class,StudentCustomizer.class);
 
-        return new PropertyDescriptor[]{name,marks};
-      }catch(IntrospectionException e)
-      {
-        throw new Error(e);
-      }
-   }
+    descriptor.setDisplayName("Student Bean");
+
+    return descriptor;
+  }
 }
