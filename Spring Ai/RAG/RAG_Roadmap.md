@@ -4,8 +4,8 @@
 2. [**5.2 — Understanding the RAG Architecture**](RAG2.md)
 3. [**5.3 — Document Readers in Spring AI**](RAG3.md)
 4. [**5.4 — Document Transformers**](RAG4.md)
-5. 5.5 — Text Splitting and Chunking
-6. 5.6 — Document Metadata in RAG
+5. [**5.5 — Text Splitting and Chunking**](RAG5.md)
+6. [**5.6 — Document Metadata in RAG**](RAG6.md)
 7. 5.7 — Building the Document Ingestion Pipeline
 8. 5.8 — Retrieval and Similarity Search
 9. 5.9 — QuestionAnswerAdvisor
