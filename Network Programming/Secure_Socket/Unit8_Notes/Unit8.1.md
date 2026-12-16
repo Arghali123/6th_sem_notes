@@ -134,9 +134,10 @@ A KeyStore stores key material and certificates that an application uses for its
 A TrustStore contains certificates or trusted certificate authorities used to determine which remote identities should be trusted.
 
 A useful distinction:
-KeyStore	TrustStore
-Represents your application's identity.	Helps verify the other party's identity.
-Commonly contains private keys and certificates.	Commonly contains trusted certificates.
+|KeyStore	|TrustStore|
+|-----------|----------|
+|Represents your application's identity.|	Helps verify the other party's identity.|
+|Commonly contains private keys and certificates.|	Commonly contains trusted certificates.|
 
 Java uses `KeyManager` and `TrustManager` to work with this material. 
 

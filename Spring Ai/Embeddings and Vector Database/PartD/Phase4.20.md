@@ -453,7 +453,9 @@ SET hnsw.ef_search = 100;
 ```
 
 **Remember:** HNSW is often a strong choice when you want fast ANN search with good recall, but it can require more memory and take longer to build than IVFFlat.
-[For more Details Click me]()
+
+[For more Details Click me](HNIV.md)
+
 ## **4.20.4 — Introduction to IVFFlat**
 
 IVFFlat = Cluster-based index
