@@ -23,9 +23,9 @@ public class CRUD {
 
             // 1. Insert 3 students
             try (PreparedStatement insertStmt = conn.prepareStatement(insertSql)) {
-                insertStudent(insertStmt,3,"dispson", "dispson@gmail.com", "dipson@123");
-                insertStudent(insertStmt,4, "rishav", "rishav@gmail.com", "rishav@123");
-                insertStudent(insertStmt,5, "niraj", "niraj@gmail.com", "niraj@123");
+                insertStudent(insertStmt,1,"Daenish", "daenish@gmail.com", "daenish@123");
+                insertStudent(insertStmt,2, "Aayush", "aayush@gmail.com", "aayush@123");
+                insertStudent(insertStmt,3, "Ashik", "ashik@gmail.com", "ashik@123");
                 int[] insertedCounts = insertStmt.executeBatch();
                 System.out.println("Inserted rows: " + insertedCounts.length);
             }
@@ -39,7 +39,7 @@ public class CRUD {
                 System.out.println("Updated rows: " + updatedRows);
             }
 
-            // 3. Delete one student record (id = 5)
+            // 3. Delete one student record (id = 3)
             try (PreparedStatement deleteStmt = conn.prepareStatement(deleteSql)) {
                 deleteStmt.setInt(1, 3);
                 int deletedRows = deleteStmt.executeUpdate();
