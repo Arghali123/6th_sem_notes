@@ -7,7 +7,7 @@
 |6.3|	[**Creating Tools Using @Tool**](Phase6.3.md)	|
 |6.4|	[**Tool Descriptions**](Phase6.4.md)	|
 |6.5|	[**Tool Parameters**](Phase6.5.md)|
-|6.6|	Tool Results|	
+|6.6|	[**Tool Results**](Phase6.6.md)|	
 |6.7|	Tool Callbacks|
 |6.8|	Multiple Tools	|
 |6.9|	Tool Security|	
