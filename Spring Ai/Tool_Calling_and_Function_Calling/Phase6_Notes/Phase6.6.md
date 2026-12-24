@@ -27,37 +27,7 @@ That returned value is the tool result.
 
 Let's understand the complete flow:
 
-<div style="font-family:'Segoe UI',system-ui,sans-serif;background:#fcfcfc;border:1px solid #e3e3e3;border-radius:12px;padding:12px;">
-<div style="background:#e9effb;border-radius:8px;padding:12px;text-align:center;font-size:16px;line-height:26px;color:#111;">
-<div style="font-weight:600;">1. User asks a question</div>
-<div>"What is my account balance?"</div>
-</div>
-<div style="text-align:center;height:42px;line-height:42px;font-size:16px;color:#555;">↓</div>
-<div style="background:#e9effb;border-radius:8px;padding:12px;text-align:center;font-size:16px;line-height:26px;color:#111;">
-<div style="font-weight:600;">2. LLM requests a tool</div>
-<div><span style="font-family:Consolas,monospace;font-size:14px;background:#f3f4f4;border-radius:4px;padding:1px 5px;color:#111;">getBalance("ACC101")</span></div>
-</div>
-<div style="text-align:center;height:42px;line-height:42px;font-size:16px;color:#555;">↓</div>
-<div style="background:#e5f5ef;border-radius:8px;padding:12px;text-align:center;font-size:16px;line-height:26px;color:#111;">
-<div style="font-weight:600;">3. Spring AI executes Java method</div>
-<div><span style="font-family:Consolas,monospace;font-size:14px;background:#f3f4f4;border-radius:4px;padding:1px 5px;color:#111;">getBalance("ACC101")</span></div>
-</div>
-<div style="text-align:center;height:42px;line-height:42px;font-size:16px;color:#555;">↓</div>
-<div style="background:#e5f5ef;border-radius:8px;padding:12px;text-align:center;font-size:16px;line-height:26px;color:#111;">
-<div style="font-weight:600;">4. Java method returns tool result</div>
-<div><span style="font-family:Consolas,monospace;font-size:14px;background:#f3f4f4;border-radius:4px;padding:1px 5px;color:#111;">"NPR 25,000"</span></div>
-</div>
-<div style="text-align:center;height:42px;line-height:42px;font-size:16px;color:#555;">↓</div>
-<div style="background:#e9effb;border-radius:8px;padding:12px;text-align:center;font-size:16px;line-height:26px;color:#111;">
-<div style="font-weight:600;">5. LLM receives the result</div>
-<div>It uses the result to formulate an answer.</div>
-</div>
-<div style="text-align:center;height:42px;line-height:42px;font-size:16px;color:#555;">↓</div>
-<div style="background:#e5f5ef;border-radius:8px;padding:12px;text-align:center;font-size:16px;line-height:26px;color:#111;">
-<div style="font-weight:600;">6. Final response to user</div>
-<div>"Your current balance is NPR 25,000."</div>
-</div>
-</div>
+![Phase6.6 Fig1](../Phase6_Images/Phase6.6_Fig1.svg)
 
 **Important:** The LLM does not directly execute your Java method. Spring AI coordinates tool execution and sends the result back to the model.
 
@@ -171,23 +141,7 @@ This tells Spring AI to return the tool result directly to the caller instead of
 
 
 ### **Compare both approaches**
-
-<div style="font-family:'Segoe UI',system-ui,sans-serif;background:#fcfcfc;border:1px solid #e3e3e3;border-radius:14px;padding:18px 15px 14px;">
-<div style="font-size:20px;font-weight:600;line-height:28px;color:#111;">Default behavior</div>
-<div style="display:inline-block;background:#dcebfd;color:#0b7cf0;font-size:14px;font-weight:600;line-height:25px;padding:0 9px;border-radius:13px;margin:10px 0;">returnDirect = false</div>
-<div style="background:#eef3fb;border-radius:10px;height:52px;line-height:52px;text-align:center;font-size:20px;color:#111;">Java Tool Result</div>
-<div style="text-align:center;height:40px;line-height:40px;font-size:18px;color:#555;">↓</div>
-<div style="background:#eef3fb;border-radius:10px;height:52px;line-height:52px;text-align:center;font-size:20px;color:#111;">LLM processes the result</div>
-<div style="text-align:center;height:40px;line-height:40px;font-size:18px;color:#555;">↓</div>
-<div style="background:#e6f5ef;border-radius:10px;height:52px;line-height:52px;text-align:center;font-size:20px;color:#111;">Final natural-language response</div>
-<div style="border-top:1px solid #ececec;margin:20px 0 23px;"></div>
-<div style="font-size:20px;font-weight:600;line-height:28px;color:#111;">Direct behavior</div>
-<div style="display:inline-block;background:#d8f3e1;color:#15893e;font-size:14px;font-weight:600;line-height:25px;padding:0 9px;border-radius:13px;margin:10px 0;">returnDirect = true</div>
-<div style="background:#e6f5ef;border-radius:10px;height:52px;line-height:52px;text-align:center;font-size:20px;color:#111;">Java Tool Result</div>
-<div style="text-align:center;height:40px;line-height:40px;font-size:18px;color:#555;">↓</div>
-<div style="background:#e6f5ef;border-radius:10px;height:52px;line-height:52px;text-align:center;font-size:20px;color:#111;">Returned directly to caller</div>
-<div style="font-size:15px;color:#666;margin-top:10px;">The additional LLM processing step is skipped.</div>
-</div>
+![Phase6.6 Fig2](../Phase6_Images/Phase6.6_Fig2.svg)
 
 ### **Code example**
 

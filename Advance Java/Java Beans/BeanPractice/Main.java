@@ -4,13 +4,15 @@ public class Main {
     public static void main(String[] args) {
         StudentBean student=new StudentBean();
 
-        student.addMarksListener(event->
+        student.addPropertyChangeListener(event->
             {
-                System.out.println("Marks changed from "+event.getOldMarks()+" to "+event.getNewMarks());
+                System.out.println("Property: "+event.getPropertyName());
+                System.out.println("Old value: "+event.getOldValue());
+                System.out.println("New Value: "+event.getNewValue());
             }
         );
 
-        student.setMarks(70);
-        student.setMarks(85);
+        student.setName("Aarav");
+        student.setName("Maya");
     }
 }

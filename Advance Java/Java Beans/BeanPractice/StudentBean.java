@@ -1,35 +1,33 @@
 package BeanPractice;
 
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
+
 public class StudentBean {
-    private String name;
-    private int age;
-    private double marks;
+  private String name;
 
-    public StudentBean() {
+  private final PropertyChangeSupport pcs=new PropertyChangeSupport(this);
 
-    }
+  public String getName()
+  {
+    return name;
+  }
 
-    public String getName() {
-        return name;
-    }
+  public void setName(String newName)
+  {
+    String oldName=this.name;
+    this.name=newName;
 
-    public void setName(String name) {
-        this.name = name;
-    }
+    pcs.firePropertyChange("name", oldName, newName);
+  }
 
-    public int getAge() {
-        return age;
-    }
+  public void addPropertyChangeListener(PropertyChangeListener listener)
+  {
+    pcs.addPropertyChangeListener(listener);
+  }
 
-    public void setAge(int age) {
-        this.age = age;
-    }
-
-    public double getMarks() {
-        return marks;
-    }
-
-    public void setMarks(double marks) {
-        this.marks = marks;
-    }
+  public void removePropertyChangeListener(PropertyChangeListener listener)
+  {
+    pcs.removePropertyChangeListener(listener);
+  }
 }

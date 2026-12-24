@@ -303,29 +303,7 @@ Notice that `limit` is not included in the `required` array.
 This tells Gemini that it can omit that parameter.
 
 **The complete process:**
-
-<div style="max-width:799px; margin:0 auto; padding:15px 16px; border:1px solid #e2e2e2; border-radius:14px; background:#fcfcfc; text-align:center; font-family:'Segoe UI',system-ui,sans-serif; color:#111;">
-  <div style="padding:20px 10px 10px; border-radius:10px; background:#e8eefc;">
-    <div style="font-size:18px; font-weight:600; line-height:24px;">Java Methods</div>
-    <div style="font-size:14px; line-height:28px; color:#555;">getTransactions(String accountId, Integer limit)</div>
-  </div>
-  <div style="font-size:18px; line-height:41px; color:#555;">&#8595;</div>
-  <div style="padding:20px 10px 10px; border-radius:10px; background:#f0ebfb;">
-    <div style="font-size:18px; font-weight:600; line-height:24px;">Spring AI JSON Schema Generator</div>
-    <div style="font-size:14px; line-height:28px; color:#555;">Examines parameter types and annotations.</div>
-  </div>
-  <div style="font-size:18px; line-height:41px; color:#555;">&#8595;</div>
-  <div style="padding:20px 10px 10px; border-radius:10px;">
-    <div style="font-size:18px; font-weight:600; line-height:24px;">JSON Schema</div>
-    <div style="font-size:14px; line-height:28px; color:#555;">Defines parameter names, types, descriptions and required status.</div>
-  </div>
-  <div style="font-size:18px; line-height:41px; color:#555;">&#8595;</div>
-  <div style="padding:20px 10px 10px; background:#e3f4ec;">
-    <div style="font-size:18px; font-weight:600; line-height:24px;">Gemini</div>
-    <div style="font-size:14px; line-height:28px; color:#555;">Uses the schema to prepare tool-call arguments.</div>
-  </div>
-
-</div>
+![Phase6.5 Fig1](../Phase6_Images/Phase6.5_Fig1.svg)
 
 This is why parameter descriptions and required/optional settings matter so much.
 

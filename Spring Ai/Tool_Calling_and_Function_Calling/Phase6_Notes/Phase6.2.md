@@ -97,24 +97,7 @@ It combines two responsibilities:
 
 Conceptually:
 
-<div style="max-width:863px; margin:0 auto; padding:14px 14px 19px; border:1px solid #e2e2e2; border-radius:14px; background:#fcfcfc; text-align:center; font-family:'Segoe UI',system-ui,sans-serif; color:#111;">
-  <div style="padding:15px 10px; border-radius:8px; background:#e4edfc;">
-    <div style="font-size:18px; font-weight:600; line-height:24px;">ToolCallback</div>
-    <div style="font-size:13.5px; line-height:20px; color:#555;">Spring AI Abstraction</div>
-  </div>
-  <div style="font-size:18px; line-height:36px; color:#555;">&#8595;</div>
-
-  <div style="display:flex; margin-top:21px;">
-    <div style="flex:1;">
-      <div style="font-size:18px; font-weight:600; line-height:24px;">Tool Defination</div>
-      <div style="font-size:13.5px; line-height:20px; color:#555;">Name, description and input schema</div>
-    </div>
-    <div style="flex:1;">
-      <div style="font-size:18px; font-weight:600; line-height:24px;">Tool Logic</div>
-      <div style="font-size:13.5px; line-height:20px; color:#555;">Calls the Java Bussiness Logic</div>
-    </div>
-  </div>
-</div>
+![ToolCallback structure](../Phase6_Images/toolcallback.svg)
 
 The actual interface contains methods such as:
 
@@ -158,32 +141,7 @@ The `ToolCallingManager` manages the execution of requested tools.
 
 Here's the relationship:
 
-<div style="max-width:799px; margin:0 auto; padding:15px 16px; border:1px solid #e2e2e2; border-radius:14px; background:#fcfcfc; text-align:center; font-family:'Segoe UI',system-ui,sans-serif; color:#111;">
-  <div style="padding:20px 10px 10px; border-radius:10px; background:#e8eefc;">
-    <div style="font-size:18px; font-weight:600; line-height:24px;">ChatClient</div>
-    <div style="font-size:14px; line-height:28px; color:#555;">Receives the user's prompt</div>
-  </div>
-  <div style="font-size:18px; line-height:41px; color:#555;">&#8595;</div>
-  <div style="padding:20px 10px 10px; border-radius:10px; background:#f0ebfb;">
-    <div style="font-size:18px; font-weight:600; line-height:24px;">ToolCallingAdvisor</div>
-    <div style="font-size:14px; line-height:28px; color:#555;">Coordinates the tool-calling loop</div>
-  </div>
-  <div style="font-size:18px; line-height:41px; color:#555;">&#8595;</div>
-  <div style="padding:20px 10px 10px; border-radius:10px; background:#e3f4ec;">
-    <div style="font-size:18px; font-weight:600; line-height:24px;">ToolCallingManager</div>
-    <div style="font-size:14px; line-height:28px; color:#555;">Manages tool execution</div>
-  </div>
-  <div style="font-size:18px; line-height:41px; color:#555;">&#8595;</div>
-  <div style="padding:20px 10px 10px;">
-    <div style="font-size:18px; font-weight:600; line-height:24px;">ToolCallback</div>
-    <div style="font-size:14px; line-height:28px; color:#555;">Identifies and executes the requested tool</div>
-  </div>
-  <div style="font-size:18px; line-height:41px; color:#555;">&#8595;</div>
-  <div style="padding:20px 10px 10px; border-radius:10px; background:#fcf0e1;">
-    <div style="font-size:18px; font-weight:600; line-height:24px;">Your Java Business Logic</div>
-    <div style="font-size:14px; line-height:28px; color:#555;">Service, repository and database operations</div>
-  </div>
-</div>
+![Phase6.2 Fig2](../Phase6_Images/Phase6.2_Fig2.svg)
 
 After execution, the result goes back through the tool-calling loop to the LLM, which generates the final answer.
 
