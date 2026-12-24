@@ -43,37 +43,7 @@ What is my account balance?
 
 Here's what happens internally:
 
-<div style="max-width:768px; margin:0 auto; padding:12px 13px; border:1px solid #e2e2e2; border-radius:14px; background:#fcfcfc; text-align:center; font-family:'Segoe UI',system-ui,sans-serif; font-size:15px; color:#111;">
-  <div style="padding:13px 10px; border-radius:8px; background:#e8eefc;">
-    <div style="font-weight:600; line-height:24px;">1. User</div>
-    <div style="line-height:26px;">"What is my account balance?"</div>
-  </div>
-  <div style="line-height:42px; color:#555;">&#8595;</div>
-  <div style="padding:13px 10px; border-radius:8px; background:#efeafb;">
-    <div style="font-weight:600; line-height:24px;">2. LLM (Gemini)</div>
-    <div style="line-height:26px;">Understands that account balance information is required and requests <code style="padding:1px 5px; border-radius:4px; background:#f1f1f1; font-family:Consolas,monospace; font-size:13.5px;">getAccountBalance()</code> .</div>
-  </div>
-  <div style="line-height:42px; color:#555;">&#8595;</div>
-  <div style="padding:13px 10px; border-radius:8px; background:#e3f4ec;">
-    <div style="font-weight:600; line-height:24px;">3. Spring AI Application</div>
-    <div style="line-height:26px;">Receives the tool call and executes the corresponding Java method.</div>
-  </div>
-  <div style="line-height:42px; color:#555;">&#8595;</div>
-  <div style="padding:13px 10px; border-radius:8px; background:#fcf0e1;">
-    <div style="font-weight:600; line-height:24px;">4. Java Method / Database</div>
-    <div style="line-height:26px;"><code style="padding:1px 5px; border-radius:4px; background:#f1f1f1; font-family:Consolas,monospace; font-size:13.5px;">getAccountBalance()</code> returns <code style="padding:1px 5px; border-radius:4px; background:#f1f1f1; font-family:Consolas,monospace; font-size:13.5px;">25000.00</code> .</div>
-  </div>
-  <div style="line-height:42px; color:#555;">&#8595;</div>
-  <div style="padding:13px 10px; border-radius:8px; background:#efeafb;">
-    <div style="font-weight:600; line-height:24px;">5. LLM (Gemini)</div>
-    <div style="line-height:26px;">Receives the tool result and generates a human-readable answer.</div>
-  </div>
-  <div style="line-height:42px; color:#555;">&#8595;</div>
-  <div style="padding:13px 10px; border-radius:8px; background:#e3f4ec;">
-    <div style="font-weight:600; line-height:24px;">6. Final Response</div>
-    <div style="line-height:26px;">"Your current account balance is NPR 25,000."</div>
-  </div>
-</div>
+![Spring AI tool calling flow](../Phase6_Images/flow.svg)
 
 
 **Important:** Gemini does not directly execute your Java method. It requests a tool call. Spring AI and your application handle the actual execution.
