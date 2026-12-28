@@ -10,6 +10,6 @@
 |6.6|	[**Tool Results**](Phase6.6.md)|	
 |6.7|	[**Tool Callbacks**](Phase6.7.md)|
 |6.8|	[**Multiple Tools**](Phase6.8.md)|
-|6.9|	Tool Security|	
-|6.10|	Error Handling in Tool Calling|
+|6.9|	[**Tool Security**](Phase6.9.md)|	
+|6.10|	[**Error Handling in Tool Calling**](Phase6.10.md)|
 |6.11|	Banking AI Assistant — Mini Project|	

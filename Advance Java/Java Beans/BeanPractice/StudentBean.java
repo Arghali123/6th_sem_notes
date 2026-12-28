@@ -1,33 +1,55 @@
 package BeanPractice;
 
-import java.beans.PropertyChangeListener;
-import java.beans.PropertyChangeSupport;
+import java.io.Serializable;
 
-public class StudentBean {
+public class StudentBean implements Serializable{
+  private static final long serialVersionUID=1L;
+
   private String name;
+  private int age;
+  private transient String temporaryToken;
 
-  private final PropertyChangeSupport pcs=new PropertyChangeSupport(this);
-
-  public String getName()
+  public StudentBean()
   {
-    return name;
+
   }
 
-  public void setName(String newName)
+  public StudentBean(String name,int age,String temporaryToken)
   {
-    String oldName=this.name;
-    this.name=newName;
-
-    pcs.firePropertyChange("name", oldName, newName);
+    this.name=name;
+    this.age=age;
+    this.temporaryToken=temporaryToken;
   }
 
-  public void addPropertyChangeListener(PropertyChangeListener listener)
-  {
-    pcs.addPropertyChangeListener(listener);
-  }
+      public String getName() {
+        return name;
+    }
 
-  public void removePropertyChangeListener(PropertyChangeListener listener)
-  {
-    pcs.removePropertyChangeListener(listener);
-  }
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public String getTemporaryToken() {
+        return temporaryToken;
+    }
+
+    public void setTemporaryToken(String temporaryToken) {
+        this.temporaryToken = temporaryToken;
+    }
+
+    @Override
+    public String toString() {
+        return "StudentBean{name='" + name +
+                "', age=" + age +
+                ", temporaryToken='" + temporaryToken + "'}";
+    }
+
 }

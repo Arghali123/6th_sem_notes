@@ -1,6 +1,5 @@
 # **5.7 — Document Ingestion Pipeline**
 
-
 ## **1. What is a Document Ingestion Pipeline?**
 
 Imagine a student uploads a PDF named:

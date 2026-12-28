@@ -1,6 +1,5 @@
 # **5.3 — Document Readers in Spring AI**
 
-
 ## **1. What is a Document Reader?**
 
 A `DocumentReader` is a Spring AI abstraction responsible for reading data from different sources and converting that data into a collection of Spring AI `Document` objects.
@@ -94,7 +93,6 @@ Notice that the reader does not necessarily generate embeddings or store anythin
 
 Its responsibility is to extract and represent the content.
 
-We'll study metadata in detail in Lesson 5.6.
 
 ## **3. Different Document Readers in Spring AI**
 
@@ -130,6 +128,7 @@ Useful for simple text-based knowledge sources.
 
 There is also `ParagraphPdfDocumentReader`, which uses PDF catalog information, such as a table of contents, to create paragraph-based documents. Not every PDF contains the required catalog information.
 
+<hr/>
 
 **Which readers should you focus on?**
 

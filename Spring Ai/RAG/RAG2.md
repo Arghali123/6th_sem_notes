@@ -94,11 +94,11 @@ For example:
 **spring-boot-guide.pdf**
 
 EXTRACTED TEXT
-
+```
 Spring Boot is built on top of the Spring Framework. It simplifies application development through auto-configuration.
 
 Dependency Injection is a design pattern in which an object receives its dependencies from an external source.
-
+```
 In Spring AI, an important abstraction is:
 
 `DocumentReader`

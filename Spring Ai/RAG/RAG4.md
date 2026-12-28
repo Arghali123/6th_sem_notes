@@ -35,47 +35,7 @@ In simple language:
 
 Let's visualize it.
 
-<div style="border:1px solid #e0e0e0; border-radius:16px; padding:14px; max-width:880px; margin:auto; font-family:system-ui, sans-serif; text-align:center; color:#111; background:#fff;">
-
-  <!-- PDF Document -->
-  <div style="background:#eaeffb; border-radius:12px; padding:16px;">
-    <div><span style="background:#f44336; color:#fff; font-size:9px; font-weight:700; padding:3px 5px; border-radius:4px;">PDF</span></div>
-    <div style="font-weight:700; font-size:17px; margin-top:10px;">PDF Document</div>
-  </div>
-
-  <div style="color:#555; margin:10px 0;">↓</div>
-
-  <!-- DocumentReader -->
-  <div style="padding:6px;">
-    <div style="font-weight:700; font-size:17px;">DocumentReader</div>
-    <div style="font-size:13px; color:#555;">Extracts content</div>
-  </div>
-
-  <div style="color:#555; margin:10px 0;">↓</div>
-
-  <!-- List of Documents -->
-  <div style="padding:6px;">
-    <div style="font-weight:700; font-size:17px;">List of Documents</div>
-  </div>
-
-  <div style="color:#555; margin:10px 0;">↓</div>
-
-  <!-- DocumentTransformer -->
-  <div style="background:#faf0e6; border-radius:12px; padding:16px;">
-    <div style="font-size:22px;">🎚️</div>
-    <div style="font-weight:700; font-size:17px; margin-top:6px;">DocumentTransformer</div>
-    <div style="font-size:13px; color:#555;">Processes and prepares documents</div>
-  </div>
-
-  <div style="color:#555; margin:10px 0;">↓</div>
-
-  <!-- Transformed Documents -->
-  <div style="background:#e6f3e8; border-radius:12px; padding:16px;">
-    <div style="font-weight:700; font-size:17px;">Transformed Documents</div>
-    <div style="font-size:13px; color:#555;">Ready for embeddings and vector storage</div>
-  </div>
-
-</div>
+![RAG4](./RAG_Images/RAG4_Fig1.svg)
 
 ## **3. Understanding the DocumentTransformer interface**
 
@@ -446,8 +406,9 @@ Our ingestion process could look like this:
 
 **University Career Knowledge Ingestion**
 
-**Backend-Roadmap.pdf**
-
+```
+Backend-Roadmap.pdf
+```
 **PagePdfDocumentReader**
 
 Extracts PDF content
