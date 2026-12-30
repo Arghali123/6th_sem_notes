@@ -281,35 +281,7 @@ This is the most important line in today's practical example.
 
 Behind the scenes, the normal text-query search flow is conceptually:
 
-<div style="border:1px solid #e0e0e0; border-radius:16px; padding:14px; max-width:880px; margin:auto; font-family:system-ui, sans-serif; text-align:center; color:#111; background:#fff;">
-
-  <div style=" padding:16px;">
-    <div style="font-weight:700; font-size:17px; margin-top:10px;">Student's question</div>
-  </div>
-
-  <div style="color:#555; margin:10px 0;">↓</div>
-
-  <div style="padding:6px;">
-    <div style="font-weight:700; font-size:17px;">Configured EmbeddingModel</div>
-    <div style="font-size:13px; color:#555;">Converts the question into a vector</div>
-  </div>
-
-  <div style="color:#555; margin:10px 0;">↓</div>
-
-  <div style="padding:6px;">
-    <div style="font-weight:700; font-size:17px;">PostgreSQL + pgvector</div>
-    <div style="font-size:13px; color:#555;">Compares the query vector with stored vectors</div>
-  </div>
-
-  <div style="color:#555; margin:10px 0;">↓</div>
-
-
-  <div style="background:#e6f3e8; border-radius:12px; padding:16px;">
-    <div style="font-weight:700; font-size:17px;">Relevant Documents</div>
-    <div style="font-size:13px; color:#555;">Returns up to three matching chunks</div>
-  </div>
-
-</div>
+![RAG8 Fig1](./RAG_Images/RAG8_Fig1.svg)
 
 The configured vector store uses its embedding model to embed the text query before searching. You don't need to manually generate the query embedding in this normal usage.
 

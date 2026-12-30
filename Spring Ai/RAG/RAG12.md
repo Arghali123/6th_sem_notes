@@ -218,15 +218,15 @@ Suppose you want Java or Spring Boot documents:
 
 ### **More useful operators**
 
-\| Operator | Meaning | Example |\
-\|---|---|---|\
-\| `==` | Equal | `category == 'java'` |\
-\| `!=` | Not equal | `category != 'python'` |\
-\| `>` | Greater than | `level > 2` |\
-\| `>=` | Greater than or equal | `level >= 2` |\
-\| `in` | Matches one of the values | `category in ['java', 'python']` |\
-\| `&&` | AND | `category == 'java' && level >= 2` |\
-\| `||` | OR | `category == 'java' || category == 'python'` |
+| Operator | Meaning | Example |
+|---------|---------|---------|
+| `==` | Equal | `category == 'java'` |
+| `!=` | Not equal | `category != 'python'` |
+| `>` | Greater than | `level > 2` |
+| `>=` | Greater than or equal | `level >= 2` |
+| `in` | Matches one of the values | `category in ['java', 'python']` |
+| `&&` | AND | `category == 'java' && level >= 2` |
+
 
 These expressions are Spring AI's portable metadata-filter syntax, not ordinary SQL queries. Individual vector stores may have implementation-specific limitations.
 
@@ -354,36 +354,7 @@ It passes a filter to the advisor for the current request rather than fixing one
 Spring AI supports this request-specific filtering mechanism.
 
 
-<div style="border:1px solid #e0e0e0; border-radius:16px; padding:16px 14px 18px; max-width:740px; margin:auto; font-family:system-ui, sans-serif; color:#111; background:#fff;">
-<div style="font-weight:700; font-size:18px; margin:0 0 12px 8px;">How dynamic filtering works</div>
-<div style="display:flex; gap:10px;">
-<div style="flex:1; background:#e8eefb; border-radius:12px; padding:14px 16px;">
-<div style="font-weight:700; font-size:18px;">Student A</div>
-<div style="font-size:13px; color:#555; margin-top:6px;">Authenticated ID: 101</div>
-<span style="display:inline-block; background:#d6e8fb; color:#1e7be0; font-size:13px; font-weight:700; padding:3px 12px; border-radius:999px; margin-top:8px;">studentId = 101</span>
-</div>
-<div style="flex:1; background:#f3ecfb; border-radius:12px; padding:14px 16px;">
-<div style="font-weight:700; font-size:18px;">Student B</div>
-<div style="font-size:13px; color:#555; margin-top:6px;">Authenticated ID: 102</div>
-<span style="display:inline-block; background:#e6d6f8; color:#7a3fc0; font-size:13px; font-weight:700; padding:3px 12px; border-radius:999px; margin-top:8px;">studentId = 102</span>
-</div>
-</div>
-<div style="text-align:center; color:#555; font-size:16px; margin:12px 0;">↓</div>
-<div style="text-align:center; font-weight:700; font-size:17px;">Same ChatClient</div>
-<div style="text-align:center; color:#555; font-size:16px; margin:12px 0;">↓</div>
-<div style="display:flex; gap:10px;">
-<div style="flex:1; background:#e8eefb; border-radius:12px; padding:14px 16px;">
-<div style="font-weight:700; font-size:18px;">Filter A</div>
-<code style="display:inline-block; background:#f4f4f4; padding:2px 6px; border-radius:4px; font-size:15px; margin-top:10px;">studentId == '101'</code>
-</div>
-<div style="flex:1; background:#f3ecfb; border-radius:12px; padding:14px 16px;">
-<div style="font-weight:700; font-size:18px;">Filter B</div>
-<code style="display:inline-block; background:#f4f4f4; padding:2px 6px; border-radius:4px; font-size:15px; margin-top:10px;">studentId == '102'</code>
-</div>
-</div>
-<div style="text-align:center; color:#555; font-size:16px; margin:12px 0;">↓</div>
-<div style="text-align:center; font-weight:700; font-size:17px;">Only matching documents are retrieved</div>
-</div>
+![RAG12 Fig1](./RAG_Images/RAG12_Fig1.svg)
 
 ### **Very important security correction**
 
@@ -479,15 +450,15 @@ Student 102 cannot retrieve Student 101's private documents through this search.
 
 ## **8. Lesson 5.12 — Summary**
 
-\| Concept | What you learned |\
-\|---|---|\
-\| Metadata | Additional information attached to a Document |\
-\| Metadata filtering | Restricts retrieval using metadata |\
-\| `filterExpression()` | Applies metadata conditions |\
-\| `&&` and `||` | Combines multiple conditions |\
-\| `QuestionAnswerAdvisor.FILTER_EXPRESSION` | Supports request-specific filtering |\
-\| `FilterExpressionBuilder` | Builds filters using Java methods |\
-\| Spring Security | Supplies the trusted authenticated student identity |
+| Concept | What you learned |
+|--------|------------------|
+| Metadata | Additional information attached to a Document |
+| Metadata filtering | Restricts retrieval using metadata |
+| `filterExpression()` | Applies metadata conditions |
+| `&&` and `||` | Combines multiple conditions |
+| `QuestionAnswerAdvisor.FILTER_EXPRESSION` | Supports request-specific filtering |
+| `FilterExpressionBuilder` | Builds filters using Java methods |
+| Spring Security | Supplies the trusted authenticated student identity |
 
 A useful distinction to remember:
 

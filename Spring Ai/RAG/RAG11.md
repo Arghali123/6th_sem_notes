@@ -321,49 +321,7 @@ The reader does not automatically crawl every linked page on the website. It rea
 
 These are two different things!
 
-//Paste 1
-<div style="border:1px solid #e0e0e0; border-radius:16px; padding:16px 20px 18px; max-width:720px; margin:auto; font-family:system-ui, sans-serif; color:#111; background:#fff;">
-
-  <!-- Website reader -->
-  <div style="font-weight:700; font-size:18px;">Website reader</div>
-
-  <span style="display:inline-block; background:#d5f0dc; color:#1b7f3b; font-size:13px; font-weight:700; padding:3px 12px; border-radius:999px; margin-top:10px;">Reads supplied page</span>
-
-  <div style="font-size:15px; color:#555; margin-top:8px;">Receives one webpage URL and extracts its content.</div>
-
-  <div style="text-align:center; margin-top:18px;">
-    <code style="background:#f4f4f4; padding:2px 6px; border-radius:4px; font-size:15px;">https://example.com/page1</code>
-    <div style="color:#555; font-size:16px; margin:10px 0;">↓</div>
-    <div style="font-weight:700; font-size:17px;">Extract page content</div>
-  </div>
-
-  <hr style="border:none; border-top:1px solid #e5e5e5; margin:24px 0 20px;">
-
-  <!-- Website crawler -->
-  <div style="font-weight:700; font-size:18px;">Website crawler</div>
-
-  <span style="display:inline-block; background:#dbeafe; color:#1e7be0; font-size:13px; font-weight:700; padding:3px 12px; border-radius:999px; margin-top:10px;">Discovers multiple pages</span>
-
-  <div style="font-size:15px; color:#555; margin-top:8px;">Discovers links and visits permitted pages according to crawling rules.</div>
-
-  <div style="text-align:center; font-size:18px; margin-top:18px;">Homepage</div>
-
-  <!-- Three arrows, one above each page box -->
-  <div style="display:flex; gap:6px; margin-top:6px;">
-    <div style="flex:1; text-align:center; color:#555; font-size:16px;">↓</div>
-    <div style="flex:1; text-align:center; color:#555; font-size:16px;">↓</div>
-    <div style="flex:1; text-align:center; color:#555; font-size:16px;">↓</div>
-  </div>
-
-  <!-- Three page boxes -->
-  <div style="display:flex; gap:6px; margin-top:8px;">
-    <div style="flex:1; background:#f4f4f4; border-radius:10px; padding:12px; text-align:center; font-size:14px;">Page 1</div>
-    <div style="flex:1; background:#f4f4f4; border-radius:10px; padding:12px; text-align:center; font-size:14px;">Page 2</div>
-    <div style="flex:1; background:#f4f4f4; border-radius:10px; padding:12px; text-align:center; font-size:14px;">Page 3</div>
-  </div>
-
-</div>
-
+![RAG11 Fig1](./RAG_Images/RAG11_Fig1.svg)
 
 For a production crawler, respect website terms and crawling policies, limit request rates, and restrict allowed domains. Never fetch arbitrary URLs supplied by users without validation; that can introduce SSRF security vulnerabilities.
 
@@ -374,7 +332,8 @@ Now comes the interesting part!
 Whether your content comes from a PDF or a website, the remaining RAG pipeline is almost identical:
 
 ```
-PDF Reader ─────────┐
+PDF Reader ────────|
+                   |
                    │
 Website Reader ────┤
                    ↓
@@ -491,37 +450,8 @@ Remember, `PagePdfDocumentReader` can preserve page-related metadata. For websit
 
 Imagine your platform has these knowledge sources:
 
-<div style="border:1px solid #e0e0e0; border-radius:16px; padding:18px 18px 20px; max-width:720px; margin:auto; font-family:system-ui, sans-serif; color:#111; background:#fff;">
-<div style="font-weight:700; font-size:18px; margin:0 0 16px 2px;">AI Career Knowledge Base</div>
-<div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
-<svg width="24" height="28" viewBox="0 0 22 26" style="flex-shrink:0;"><path d="M3 1h10l7 7v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="#f44336"/><text x="11" y="19" font-size="7" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial, sans-serif">PDF</text></svg>
-<div>
-<div style="font-weight:700; font-size:17px;">Java Career Guide.pdf</div>
-<div style="font-size:13px; color:#555; margin-top:3px;">Uploaded by administrator</div>
-</div>
-</div>
-<div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e7be0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-<div>
-<div style="font-weight:700; font-size:17px;">Spring Boot Documentation</div>
-<div style="font-size:13px; color:#555; margin-top:3px;">Approved documentation website</div>
-</div>
-</div>
-<div style="display:flex; align-items:center; gap:14px;">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b7f3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9h8M8 13h6"/></svg>
-<div>
-<div style="font-weight:700; font-size:17px;">Student Learning Materials</div>
-<div style="font-size:13px; color:#555; margin-top:3px;">Uploaded course resources</div>
-</div>
-</div>
-<hr style="border:none; border-top:1px solid #e5e5e5; margin:20px 0;">
-<div style="padding:0 12px;">
-<div style="font-weight:700; font-size:17px;">Student asks:</div>
-<div style="font-size:18px; margin-top:14px;">"What skills should I learn to become a Java backend developer?"</div>
-<div style="font-size:13px; color:#555; margin-top:14px;"><span style="font-size:15px; margin-right:8px;">↓</span>Semantic retrieval from approved knowledge</div>
-<div style="font-weight:700; font-size:17px; margin-top:14px;">Gemini generates a context-grounded answer.</div>
-</div>
-</div>
+![RAG11 Fig2](./RAG_Images/RAG11_Fig2.svg)
+
 This is one of the major benefits of RAG: you can build a knowledge base from multiple sources without manually copying all the information into your prompts.
 
 ## **6. Important limitations to remember**

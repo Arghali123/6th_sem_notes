@@ -12,101 +12,11 @@ Let's understand both.
 
 ## **2. Complete RAG architecture**
 
-<div style="max-width:700px; margin:auto; font-family:system-ui, sans-serif; color:#111; background:#fff; padding:6px;border-radius:10px">
-
-  <!-- Title -->
-  <div style="font-weight:700; font-size:18px; margin:0 0 14px 2px;">A. Document ingestion — prepare knowledge</div>
-
-  <!-- Original document -->
-  <div style="background:#e8f0fb; border-radius:12px; padding:18px 16px; text-align:center;">
-    <div style="font-size:20px;">📄</div>
-    <div style="font-weight:700; font-size:18px; margin-top:8px;">Original document</div>
-    <div style="font-size:13px; color:#555; margin-top:6px;">PDF, TXT, DOCX, website, etc.</div>
-  </div>
-
-  <div style="text-align:center; color:#555; font-size:16px; margin:16px 0;">↓</div>
-
-  <!-- DocumentReader -->
-  <div style="background:#e8f0fb; border-radius:12px; padding:18px 16px; text-align:center;">
-    <div style="font-weight:700; font-size:18px;">DocumentReader</div>
-    <div style="font-size:13px; color:#555; margin-top:6px;">Extracts text into Spring AI Documents</div>
-  </div>
-
-  <div style="text-align:center; color:#555; font-size:16px; margin:16px 0;">↓</div>
-
-  <!-- DocumentTransformer -->
-  <div style="background:#e8f0fb; border-radius:12px; padding:18px 16px; text-align:center;">
-    <div style="font-weight:700; font-size:18px;">DocumentTransformer</div>
-    <div style="font-size:13px; color:#555; margin-top:6px;">Splits text into smaller chunks and can enrich metadata</div>
-  </div>
-
-  <div style="text-align:center; color:#555; font-size:16px; margin:16px 0;">↓</div>
-
-  <!-- EmbeddingModel -->
-  <div style="background:#e8f0fb; border-radius:12px; padding:18px 16px; text-align:center;">
-    <div style="font-weight:700; font-size:18px;">EmbeddingModel</div>
-    <div style="font-size:13px; color:#555; margin-top:6px;">Converts each chunk into a numerical vector</div>
-  </div>
-
-  <div style="text-align:center; color:#555; font-size:16px; margin:16px 0;">↓</div>
-
-  <!-- VectorStore -->
-  <div style="background:#e3f4e8; border-radius:12px; padding:18px 16px; text-align:center;">
-    <div style="font-size:20px;">🛢️</div>
-    <div style="font-weight:700; font-size:18px; margin-top:8px;">VectorStore — PostgreSQL + pgvector</div>
-    <div style="font-size:13px; color:#555; margin-top:6px;">Stores vectors, text and metadata</div>
-  </div>
-
-</div>
+![RAG10 Fig1](./RAG_Images/RAG10_Fig1.svg)
 
 <hr/>
 
-<div style="max-width:700px; margin:auto; font-family:system-ui, sans-serif; color:#111; background:#fff; padding:6px;border-radius:10px">
-
-  <!-- Title -->
-  <div style="font-weight:700; font-size:18px; margin:0 0 14px 2px;">B. Question answering — use knowledge</div>
-
-  <!-- Student asks a question -->
-  <div style="background:#f3ecfb; border-radius:12px; padding:16px; text-align:center;">
-    <div style="font-weight:700; font-size:18px;">Student asks a question</div>
-    <div style="font-size:13px; color:#555; margin-top:6px;">"What is dependency injection?"</div>
-  </div>
-
-  <div style="text-align:center; color:#555; font-size:16px; margin:16px 0;">↓</div>
-
-  <!-- QuestionAnswerAdvisor -->
-  <div style="background:#f3ecfb; border-radius:12px; padding:16px; text-align:center;">
-    <div style="font-weight:700; font-size:18px;">QuestionAnswerAdvisor</div>
-    <div style="font-size:13px; color:#555; margin-top:6px;">Coordinates retrieval and prompt augmentation</div>
-  </div>
-
-  <div style="text-align:center; color:#555; font-size:16px; margin:16px 0;">↓</div>
-
-  <!-- VectorStore similarity search -->
-  <div style="background:#f3ecfb; border-radius:12px; padding:16px; text-align:center;">
-    <div style="font-weight:700; font-size:18px;">VectorStore similarity search</div>
-    <div style="font-size:13px; color:#555; margin-top:6px;">Finds the most relevant stored chunks</div>
-  </div>
-
-  <div style="text-align:center; color:#555; font-size:16px; margin:16px 0;">↓</div>
-
-  <!-- ChatClient + Gemini -->
-  <div style="background:#f3ecfb; border-radius:12px; padding:16px; text-align:center;">
-    <div style="font-weight:700; font-size:18px;">ChatClient + Gemini</div>
-    <div style="font-size:13px; color:#555; margin-top:6px;">Receives the question and retrieved context</div>
-  </div>
-
-  <div style="text-align:center; color:#555; font-size:16px; margin:16px 0;">↓</div>
-
-  <!-- Final answer -->
-  <div style="background:#e3f4e8; border-radius:12px; padding:16px; text-align:center;">
-    <div style="font-weight:700; font-size:18px;">Final answer</div>
-    <div style="font-size:13px; color:#555; margin-top:6px;">An answer grounded in the retrieved documents</div>
-  </div>
-
-</div>
-
-
+![RAG10 Fig2](./RAG_Images/RAG10_Fig2.svg)
 
 This follows Spring AI's ETL design: `DocumentReader` extracts, `DocumentTransformer` transforms, and `VectorStore` acts as the document writer.
 

@@ -382,16 +382,19 @@ Also, don't automatically ingest arbitrary URLs supplied by users. Validate and 
 These are two different processes.
 
 **Ingestion pipeline — happens when documents are added**
-
+```
 PDF → Reader → Splitter → Embedding → Vector DB
+```
 
 **Retrieval pipeline — happens when a user asks a question**
-
+```
 Question → Query Embedding → Vector Search → Relevant Chunks
+```
 
 **Generation — produces the final answer**
-
+```
 Question + Relevant Chunks → Gemini → Answer
+```
 
 This distinction is extremely important:
 
