@@ -3,9 +3,9 @@
 | Lesson | Topic                        | 
 | ------ | ---------------------------- | 
 | 9.1    | [**An Example Client and Server**](Unit9.1.md) | 
-| 9.2    | Buffers                      | 
-| 9.3    | Channels                     | 
-| 9.4    | Readiness Selection          | 
+| 9.2    | [**Buffers**](Unit9.2.md)                      | 
+| 9.3    | [**Channels**](Unit9.3.md)                    | 
+| 9.4    | [**Readiness Selection**](Unit9.4.md)         | 
 
 ## **1. What is Nonblocking I/O?**
 
