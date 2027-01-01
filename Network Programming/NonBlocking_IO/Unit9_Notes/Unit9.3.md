@@ -848,3 +848,25 @@ java.nio.channels.AsynchronousServerSocketChannel
 
 java.net.StandardSocketOptions
 ```
+### Use of CountDownLatch()
+`CountDownLatch finished = new CountDownLatch(1);`
+
+Creates a one-use synchronization latch:
+
+- **`count = 1`** — the latch starts with one remaining count.
+- **`finished.await()`** — blocks the calling thread until the count reaches zero.
+- **`finished.countDown()`** — decreases the count to zero, unblocking all waiting threads.
+- It is commonly used to wait for an asynchronous operation to complete.
+
+Example:
+
+```java
+CountDownLatch finished = new CountDownLatch(1);
+
+// In a background thread or completion handler
+finished.countDown();
+
+finished.await(); // waits until countDown() is called
+```
+
+The same latch cannot be reset or reused after its count reaches zero.
